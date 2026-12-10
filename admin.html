@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel do Dono - Drogaria Popular</title>
+<style>
+:root{--am:#FFCC00;--rd:#E30613;--az:#003DA5;--cz:#F5F5F5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cz);color:#222}
+header{background:var(--az);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header b{color:var(--am);font-size:18px}
+.wrap{max-width:900px;margin:16px auto;padding:0 12px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h3{margin:0 0 12px;color:var(--az)}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px;margin:4px 0 8px}
+textarea{min-height:60px}
+label{font-size:13px;color:#555;font-weight:bold}
+.btn{border:0;border-radius:8px;padding:11px 18px;font-weight:bold;cursor:pointer;font-size:14px;margin:4px 6px 4px 0}
+.red{background:var(--rd);color:#fff}.blue{background:var(--az);color:#fff}.am{background:var(--am);color:var(--az)}.gr{background:#ddd;color:#222}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs .btn{background:#fff;color:var(--az);border:1px solid var(--az)}
+.tabs .btn.on{background:var(--az);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}
+.msg{font-weight:bold;color:var(--rd);min-height:20px}
+.ord{border:1px solid #eee;border-radius:8px;padding:10px;margin-bottom:8px;font-size:13px}
+.ord pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0}
+.hide{display:none}
+.foot{text-align:center;font-size:12px;color:#777;padding:14px}
+</style>
+</head>
+<body>
+
+<!-- LOGIN DO DONO -->
+<div id="login" class="wrap" style="max-width:380px;margin-top:60px">
+  <div class="card">
+    <h3>Painel do Dono</h3>
+    <label>Senha</label>
+    <input id="pw" type="password" maxlength="40" placeholder="Digite a senha" onkeydown="if(event.key==='Enter')login()">
+    <button class="btn red" onclick="login()">Entrar</button>
+    <div class="msg" id="lmsg"></div>
+    <p style="font-size:12px;color:#777">Senha inicial: popular123. Troque em Configurações.</p>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div id="panel" class="hide">
+  <header><b>Drogaria Popular · Painel do Dono</b><button class="btn am" onclick="logout()">Sair</button></header>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="btn on" id="t1" onclick="tab(1)">Produtos</button>
+      <button class="btn" id="t2" onclick="tab(2)">Pedidos</button>
+      <button class="btn" id="t3" onclick="tab(3)">Configurações</button>
+    </div>
+
+    <!-- PRODUTOS -->
+    <div id="s1">
+      <div class="card">
+        <h3 id="ftitle">Adicionar Produto</h3>
+        <input type="hidden" id="fid">
+        <label>Nome</label><input id="fn" maxlength="80" placeholder="Ex: Dipirona 500mg">
+        <label>Categoria</label>
+        <select id="fc"><option>Remédios</option><option>Higiene</option><option>Beleza</option><option>Infantil</option><option>Vitaminas</option><option>Suplementos</option><option>Fitness</option><option>Diabetes</option><option>Aparelhos</option></select>
+        <label>Preço normal (R$)</label><input id="fp" type="number" step="0.01" min="0">
+        <label>Preço de oferta (R$) - deixe vazio se não tiver</label><input id="ff" type="number" step="0.01" min="0">
+        <label>Descrição</label><textarea id="fd" maxlength="200"></textarea>
+        <label>Foto por link (começa com https://)</label><input id="fi" maxlength="500" placeholder="https://...">
+        <label>Ou enviar foto do aparelho (máx. 150 KB)</label><input id="ffile" type="file" accept="image/*">
+        <button class="btn red" id="fsave" onclick="psave()">Adicionar produto</button>
+        <button class="btn gr" onclick="resetF()">Cancelar</button>
+        <div class="msg" id="pmsg"></div>
+      </div>
+      <div class="card">
+        <h3>Lista de produtos</h3>
+        <table><thead><tr><th>Produto</th><th>Preço</th><th></th></tr></thead><tbody id="plist"></tbody></table>
+      </div>
+    </div>
+
+    <!-- PEDIDOS -->
+    <div id="s2" class="hide">
+      <div class="card">
+        <h3>Pedidos</h3>
+        <p style="font-size:13px;color:#555">Os pedidos chegam também no seu WhatsApp. Aqui aparecem os pedidos feitos neste mesmo navegador.</p>
+        <div id="olist"></div>
+      </div>
+    </div>
+
+    <!-- CONFIGURAÇÕES -->
+    <div id="s3" class="hide">
+      <div class="card">
+        <h3>Banner de oferta (faixa do topo)</h3>
+        <input id="cb" maxlength="120" placeholder="Ex: Frete grátis acima de R$ 99">
+        <h3>Entrega e pagamento</h3>
+        <label>Taxa de entrega (R$)</label><input id="cfee" type="number" step="0.01" min="0">
+        <label>Tempo estimado</label><input id="ceta" maxlength="30" placeholder="Ex: 40 a 60 min">
+        <label>Chave Pix</label><input id="cpix" maxlength="100" placeholder="CPF, e-mail, telefone ou chave aleatória">
+        <button class="btn red" onclick="saveCfg()">Salvar configurações</button>
+        <div class="msg" id="cmsg"></div>
+      </div>
+      <div class="card">
+        <h3>Trocar senha do painel</h3>
+        <label>Nova senha (mínimo 6 caracteres)</label><input id="np" type="password" maxlength="40">
+        <button class="btn blue" onclick="newPw()">Trocar senha</button>
+        <div class="msg" id="nmsg"></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot">Site Seguro - Seus dados ficam só no seu celular</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const clean=(v,max)=>String(v||'').replace(/[<>]/g,'').trim().slice(0,max);
+const money=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const H=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const DEF=[
+{id:1,n:'Dipirona 500mg 20 comprimidos',c:'Remédios',p:8.90,f:0,e:'💊'},
+{id:2,n:'Paracetamol 750mg 20 comprimidos',c:'Remédios',p:9.50,f:0,e:'💊'},
+{id:3,n:'Soro Fisiológico 500ml',c:'Remédios',p:9.90,f:0,e:'💧'},
+{id:4,n:'Losartana 50mg 30 comprimidos',c:'Remédios',p:14.90,f:12.90,e:'💊'},
+{id:5,n:'Omeprazol 20mg 28 cápsulas',c:'Remédios',p:12.50,f:0,e:'💊'},
+{id:6,n:'Shampoo Head & Shoulders 400ml',c:'Higiene',p:27.90,f:0,e:'🧴'},
+{id:7,n:'Creme Dental Colgate 90g',c:'Higiene',p:7.90,f:0,e:'🪥'},
+{id:8,n:'Sabonete Dove 90g',c:'Higiene',p:4.90,f:0,e:'🧼'},
+{id:9,n:'Álcool Gel 70% 500ml',c:'Higiene',p:12.90,f:0,e:'🧴'},
+{id:10,n:'Protetor Solar FPS 50 120ml',c:'Beleza',p:45.90,f:39.90,e:'🧴'},
+{id:11,n:'Colágeno Hidrolisado 300g',c:'Beleza',p:89.90,f:74.90,e:'✨'},
+{id:12,n:'Fralda Huggies Tamanho M 36un',c:'Infantil',p:79.90,f:0,e:'👶'},
+{id:13,n:'Leite em Pó Nestonutri 400g',c:'Infantil',p:42.90,f:0,e:'🍼'},
+{id:14,n:'Lenço Umedecido Huggies 48un',c:'Infantil',p:8.90,f:0,e:'🧻'},
+{id:15,n:'Vitamina C 1g 10 comprimidos',c:'Vitaminas',p:24.90,f:19.90,e:'🍊'},
+{id:16,n:'Complexo B 30 comprimidos',c:'Vitaminas',p:18.90,f:0,e:'💊'},
+{id:17,n:'Ômega 3 60 cápsulas',c:'Suplementos',p:34.90,f:0,e:'🐟'},
+{id:18,n:'Creatina Monohidratada 300g',c:'Suplementos',p:69.90,f:54.90,e:'💪'},
+{id:19,n:'Whey Protein 900g Chocolate',c:'Fitness',p:129.90,f:0,e:'🥤'},
+{id:20,n:'Glicosímetro Kit com 10 tiras',c:'Diabetes',p:129.90,f:0,e:'🩸'},
+{id:21,n:'Tiras para Glicemia 50un',c:'Diabetes',p:89.90,f:79.90,e:'🩸'},
+{id:22,n:'Termômetro Digital',c:'Aparelhos',p:39.90,f:0,e:'🌡️'},
+{id:23,n:'Aparelho de Pressão Digital',c:'Aparelhos',p:149.90,f:0,e:'🩺'},
+{id:24,n:'Kit Curativo Band-aid 40un',c:'Higiene',p:12.90,f:0,e:'🩹'}
+];
+let P=get('dp_products',null)||DEF;
+let S=get('dp_settings',null)||{banner:'Frete grátis acima de R$ 99',fee:6,eta:'40 a 60 min',pix:''};
+let timer=null, auth=false;
+
+async function login(){
+  const lk=get('dp_lock',0);
+  if(Date.now()<lk) return $('lmsg').textContent='Painel bloqueado. Tente em '+Math.ceil((lk-Date.now())/60000)+' min.';
+  const stored=localStorage.getItem('dp_ah')||await H('popular123');
+  const ok=(await H($('pw').value))===stored;
+  if(ok){
+    put('dp_fail',0); auth=true; $('pw').value=''; $('lmsg').textContent='';
+    $('login').classList.add('hide'); $('panel').classList.remove('hide');
+    loadAll(); touch();
+  } else {
+    const f=get('dp_fail',0)+1;
+    if(f>=5){ put('dp_lock',Date.now()+300000); put('dp_fail',0); $('lmsg').textContent='5 tentativas erradas. Bloqueado por 5 minutos.'; }
+    else { put('dp_fail',f); $('lmsg').textContent='Senha incorreta. Tentativas restantes: '+(5-f); }
+  }
+}
+function touch(){ if(!auth) return; clearTimeout(timer); timer=setTimeout(logout,30*60*1000); }
+['click','keydown','touchstart'].forEach(e=>document.addEventListener(e,touch));
+function logout(){
+  auth=false; clearTimeout(timer);
+  $('panel').classList.add('hide'); $('login').classList.remove('hide');
+  $('lmsg').textContent='Sessão encerrada por inatividade ou saída.';
+}
+function tab(n){
+  [1,2,3].forEach(i=>{$('s'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});
+  if(n===2) renderOrders();
+  if(n===3) loadCfg();
+}
+function loadAll(){ P=get('dp_products',null)||DEF; renderList(); tab(1); }
+
+function renderList(){
+  $('plist').innerHTML=P.map(p=>`<tr><td>${esc(p.n)}<br><small style="color:#777">${esc(p.c)}</small></td><td>${p.f?'<s>'+money(p.p)+'</s> <b style="color:#E30613">'+money(p.f)+'</b>':money(p.p)}</td><td style="white-space:nowrap"><button class="btn blue" onclick="ed(${p.id})">Editar</button><button class="btn gr" onclick="del(${p.id})">Excluir</button></td></tr>`).join('');
+}
+function resetF(){
+  ['fid','fn','fp','ff','fd','fi'].forEach(k=>$(k).value='');
+  $('fc').value='Remédios'; $('ffile').value='';
+  $('ftitle').textContent='Adicionar Produto'; $('fsave').textContent='Adicionar produto';
+}
+function ed(id){
+  const p=P.find(x=>x.id==id); if(!p) return;
+  $('fid').value=p.id; $('fn').value=p.n; $('fc').value=p.c; $('fp').value=p.p; $('ff').value=p.f||'';
+  $('fd').value=p.d||''; $('fi').value=(p.i&&/^https:\/\//.test(p.i))?p.i:''; $('ffile').value='';
+  $('ftitle').textContent='Editar Produto'; $('fsave').textContent='Salvar alterações';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function psave(){
+  const n=clean($('fn').value,80), p=parseFloat($('fp').value), f=parseFloat($('ff').value)||0;
+  if(!n||!(p>0)) return $('pmsg').textContent='Informe nome e preço.';
+  if(f&&f>=p) return $('pmsg').textContent='O preço de oferta deve ser menor que o preço normal.';
+  let img=clean($('fi').value,500);
+  if(img&&!/^https:\/\//.test(img)) return $('pmsg').textContent='O link da foto deve começar com https://';
+  const file=$('ffile').files[0];
+  if(file){
+    if(file.size>150000) return $('pmsg').textContent='Foto muito grande (máx. 150 KB). Use um link.';
+    if(!/^image\//.test(file.type)) return $('pmsg').textContent='Arquivo precisa ser uma imagem.';
+    img=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file)});
+  }
+  const item={n,c:$('fc').value,p,f,d:clean($('fd').value,200),i:img,e:'💊'};
+  const id=$('fid').value;
+  if(id){ const x=P.find(y=>y.id==id); Object.assign(x,item); }
+  else { item.id=Date.now(); P.push(item); }
+  put('dp_products',P); renderList(); resetF();
+  $('pmsg').textContent='Produto salvo! Já aparece no site.';
+}
+function del(id){
+  if(!confirm('Excluir este produto?')) return;
+  P=P.filter(p=>p.id!=id); put('dp_products',P); renderList();
+}
+function renderOrders(){
+  const os=get('dp_orders',[]);
+  $('olist').innerHTML=os.length?os.map(o=>`<div class="ord"><b>${esc(o.d)}</b> — ${money(o.t)} · Tel: ${esc(o.tel||'-')}<pre>${esc(o.m)}</pre></div>`).join(''):'<p>Nenhum pedido neste aparelho ainda.</p>';
+}
+function loadCfg(){
+  $('cb').value=S.banner||''; $('cfee').value=S.fee||0; $('ceta').value=S.eta||''; $('cpix').value=S.pix||'';
+}
+function saveCfg(){
+  S={banner:clean($('cb').value,120),fee:parseFloat($('cfee').value)||0,eta:clean($('ceta').value,30),pix:clean($('cpix').value,100)};
+  put('dp_settings',S); $('cmsg').textContent='Configurações salvas. Já aparecem no site.';
+}
+async function newPw(){
+  const v=$('np').value;
+  if(v.length<6) return $('nmsg').textContent='A senha precisa ter pelo menos 6 caracteres.';
+  put('dp_ah',await H(v)); $('np').value=''; $('nmsg').textContent='Senha trocada com sucesso.';
+}
+</script>
+</body>
+</html>
