@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drogaria Popular</title>
+<style>
+:root{--am:#FFCC00;--rd:#E30613;--az:#003DA5;--cz:#F5F5F5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#fff;color:#222}
+a{color:inherit}
+.top{background:var(--az);color:#fff;font-size:13px;padding:6px 16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.top a{text-decoration:none;font-weight:bold}
+header{background:var(--am);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.logo{font-weight:800;color:var(--az);font-size:22px;white-space:nowrap}
+.search{flex:1;min-width:200px;display:flex;max-width:620px;margin:auto}
+.search input{flex:1;padding:12px 16px;border:0;border-radius:24px 0 0 24px;font-size:15px;min-width:0;outline:0}
+.search button{background:var(--az);color:#fff;border:0;border-radius:0 24px 24px 0;padding:0 18px;cursor:pointer;font-size:16px}
+.icons{display:flex;gap:8px}
+.ic{background:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:18px;cursor:pointer;position:relative}
+.ic.cart{background:var(--rd)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--az);color:#fff;border-radius:50%;font-size:11px;min-width:20px;height:20px;line-height:20px;text-align:center}
+.promo{background:var(--rd);color:#fff;text-align:center;padding:8px;font-weight:bold;font-size:14px}
+.hero{background:var(--az);color:#fff;padding:36px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.hero h1{font-size:clamp(26px,5vw,44px);margin:0 0 8px;color:var(--am);max-width:560px}
+.hero p{margin:0 0 16px;opacity:.9}
+.btn{display:inline-block;padding:12px 22px;border-radius:24px;border:0;font-weight:bold;cursor:pointer;margin:0 8px 8px 0;font-size:15px;text-decoration:none}
+.red{background:var(--rd);color:#fff}.wh{background:#fff;color:var(--az)}.blue{background:var(--az);color:#fff}
+.hbox{font-size:80px;text-align:center}
+.h4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px;text-align:center;font-size:14px;font-weight:bold;color:var(--az)}
+.h4 span{font-size:30px;display:block}
+.bns{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:0 16px 16px}
+.bn{border-radius:12px;padding:20px;min-height:150px}
+.bn h3{margin:0 0 12px;font-size:18px}
+.bn button{border:0;padding:8px 14px;border-radius:16px;font-weight:bold;cursor:pointer}
+h2{color:var(--az);text-align:center;margin:24px 16px 14px;font-size:24px}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:4px 16px 12px;scroll-behavior:smooth}
+.cat{flex:0 0 auto;border:0;background:none;cursor:pointer;font-size:13px;font-weight:bold;color:var(--az);width:96px}
+.cat span{display:flex;align-items:center;justify-content:center;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;background:var(--cz);font-size:36px;border:3px solid var(--am)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding:0 16px 20px}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;position:relative;display:flex;flex-direction:column;gap:6px;background:#fff}
+.pi{height:150px;display:flex;align-items:center;justify-content:center;background:var(--cz);border-radius:8px;font-size:64px;overflow:hidden}
+.pi img{width:100%;height:100%;object-fit:contain}
+.card small{color:#777;font-size:12px}
+.card b{font-size:14px;min-height:36px}
+.stars{color:var(--am);font-size:13px}
+.pr{color:var(--rd);font-weight:bold;font-size:18px}
+.off{position:absolute;top:12px;left:12px;background:var(--az);color:#fff;font-style:normal;font-size:12px;padding:3px 7px;border-radius:6px;font-weight:bold}
+.buy{background:var(--rd);color:#fff;border:0;border-radius:6px;padding:10px;font-weight:bold;cursor:pointer;margin-top:auto}
+.feat{background:var(--rd);color:#fff;padding:24px;margin:0 16px 16px;border-radius:12px;text-align:center}
+.feat h3{margin:0 0 8px;font-size:24px}
+.ofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0 16px 20px}
+.ofs div{border-radius:12px;padding:24px;min-height:170px}
+footer{background:var(--az);color:#fff;padding:24px 16px;margin-top:20px;font-size:14px}
+footer input{padding:10px;border:0;border-radius:6px;width:min(300px,70%)}
+footer .sec{margin-top:14px;font-weight:bold;color:var(--am)}
+.m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:12px}
+.box{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.box h3{margin:0;color:var(--az)}
+.box input,.box select,.box textarea{padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px;width:100%}
+.box textarea{min-height:60px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #eee;padding:8px 0}
+.row button{background:var(--cz);border:0;border-radius:6px;width:28px;height:28px;cursor:pointer}
+.res{background:var(--cz);padding:12px;border-radius:8px;line-height:1.7}
+.hint{color:var(--az);font-size:13px;margin:0}
+.tot{font-size:18px}
+.x{align-self:flex-end;border:0;background:none;font-size:20px;cursor:pointer}
+.wpp{position:fixed;right:16px;bottom:16px;background:var(--az);color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#toast{display:none;position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--az);color:#fff;padding:10px 18px;border-radius:20px;z-index:200;font-size:14px}
+.ord{border:1px solid #eee;border-radius:8px;padding:10px;font-size:13px}
+.ord pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0}
+</style>
+</head>
+<body>
+
+<div class="top"><span>📞 (11) 97971-6604</span><a href="https://wa.me/5511979716604" target="_blank">WhatsApp para pedidos</a></div>
+
+<header>
+  <div class="logo">Drogaria Popular</div>
+  <div class="search"><input class="sq" placeholder="Busque por remédios, vitaminas..." oninput="sq(this.value)"><button>🔍</button></div>
+  <div class="icons">
+    <button class="ic" title="Entrar / Minha Conta" onclick="conta()">👤</button>
+    <button class="ic cart" title="Carrinho" onclick="openM('mCart');renderCart()">🛒<span class="badge" id="cnt">0</span></button>
+  </div>
+</header>
+
+<div class="promo" id="promo"></div>
+
+<section class="hero">
+  <div>
+    <h1>Remédios e Saúde com Entrega Rápida</h1>
+    <p>Peça pelo site, pague por Pix ou na entrega e receba em casa.</p>
+    <div class="search" style="margin:0 0 16px;max-width:420px"><input class="sq" placeholder="Busque por remédios, vitaminas..." oninput="sq(this.value)"><button>🔍</button></div>
+    <a class="btn red" href="#ofertas">Ver Ofertas</a><a class="btn wh" href="#prod">Buscar Remédio</a>
+  </div>
+  <div class="hbox">💊🩺🧪</div>
+</section>
+
+<div class="h4">
+  <div><span>💊</span>Remédios</div><div><span>🌿</span>Bem-estar</div><div><span>🔬</span>Diagnóstico</div><div><span>❤️</span>Saúde</div>
+</div>
+
+<div class="bns">
+  <div class="bn" style="background:#FFCC00"><h3>Medicação em um só lugar</h3><button style="background:#003DA5;color:#fff" onclick="catf('')">Comprar Agora</button></div>
+  <div class="bn" style="background:#003DA5;color:#fff"><h3>Naturalmente Bom</h3><button style="background:#FFCC00;color:#003DA5" onclick="catf('Suplementos')">Comprar Agora</button></div>
+  <div class="bn" style="background:#E30613;color:#fff"><h3>Produtos Populares</h3><button style="background:#fff;color:#E30613" onclick="catf('Higiene')">Comprar Agora</button></div>
+  <div class="bn" style="background:#F5F5F5"><h3>Medicamentos em Oferta</h3><button class="red" onclick="catf('Remédios')">Comprar Agora</button></div>
+</div>
+
+<h2>Categorias Populares</h2>
+<div class="cats" id="cats"></div>
+
+<section id="prod">
+  <h2>+10.000 produtos de farmácia!</h2>
+  <p id="fstat" style="text-align:center;color:#555;margin:0 0 10px"></p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<div class="feat">
+  <h3>Novo Colágeno Naturalmente</h3>
+  <p>Cuide da pele, cabelo e articulações com o melhor do colágeno.</p>
+  <p>Oferta termina em <b id="cd"></b></p>
+  <button class="btn wh" onclick="catf('Beleza')">Comprar Agora</button>
+</div>
+
+<h2>Novos Lançamentos</h2>
+<div class="grid" id="novos"></div>
+
+<section id="ofertas">
+  <h2>Ofertas de Vitaminas e Suplementos</h2>
+  <div class="ofs">
+    <div style="background:#FFCC00"><h3>Vitaminas &amp; Suplementos</h3><p>Até 15% OFF</p><button class="btn blue" onclick="catf('Vitaminas')">Ver Ofertas</button></div>
+    <div style="background:#003DA5;color:#fff"><h3>Compre 1 Leve 2</h3><p>Em produtos selecionados</p><button class="btn" style="background:#FFCC00;color:#003DA5" onclick="catf('Suplementos')">Ver Ofertas</button></div>
+    <div style="background:#E30613;color:#fff"><h3>24% OFF</h3><p>Em aparelhos de saúde</p><button class="btn wh" onclick="catf('Aparelhos')">Ver Ofertas</button></div>
+  </div>
+</section>
+
+<footer>
+  <b style="font-size:18px">Drogaria Popular</b><br>
+  Atendimento: (11) 97971-6604 · WhatsApp para pedidos
+  <div class="sec">Newsletter</div>
+  <form onsubmit="event.preventDefault();toast('Cadastro realizado!');this.reset()"><input type="email" placeholder="Seu e-mail" required maxlength="80"> <button class="btn" style="background:#FFCC00;color:#003DA5">Assinar</button></form>
+  <p style="margin-top:18px;opacity:.9">🔒 Site Seguro - Seus dados ficam só no seu celular</p>
+</footer>
+
+<a class="wpp" href="https://wa.me/5511979716604" target="_blank" title="Falar no WhatsApp">💬</a>
+<div id="toast"></div>
+
+<!-- CARRINHO -->
+<div class="m" id="mCart" onclick="if(event.target===this)closeM('mCart')"><div class="box">
+  <button class="x" onclick="closeM('mCart')">✕</button>
+  <h3>Seu carrinho</h3>
+  <div id="cl"></div>
+  <p class="tot">Total: <b id="ctot" style="color:#E30613"></b></p>
+  <button class="btn red" onclick="openCk()">Finalizar Pedido</button>
+</div></div>
+
+<!-- CHECKOUT -->
+<div class="m" id="mCk" onclick="if(event.target===this)closeM('mCk')"><div class="box">
+  <button class="x" onclick="closeM('mCk')">✕</button>
+  <h3>Finalizar pedido</h3>
+  <p class="hint" id="hint"></p>
+  <input id="ck_nome" placeholder="Nome completo" maxlength="60">
+  <input id="ck_tel" placeholder="Telefone / WhatsApp" maxlength="20" inputmode="tel">
+  <select id="ck_ent" onchange="upd()"><option value="casa">Entrega em casa</option><option value="ret">Retirar na loja</option></select>
+  <div id="endBox"></div>
+  <select id="ck_pag" onchange="upd()"><option value="pix">Pix</option><option value="credito">Cartão de Crédito</option><option value="debito">Cartão de Débito</option><option value="dinheiro">Dinheiro</option></select>
+  <div id="pixBox" style="display:none;background:#FFF7CC;padding:10px;border-radius:8px">Chave Pix: <b id="pixk"></b><br><button class="btn blue" style="margin:8px 0 0;padding:8px 14px" onclick="copy(S.pix)">Copiar chave Pix</button></div>
+  <div id="trocoBox" style="display:none"><input id="ck_troco" placeholder="Troco para quanto? (R$)" maxlength="20"></div>
+  <textarea id="ck_obs" placeholder="Observações" maxlength="300"></textarea>
+  <div class="res">Subtotal: <span id="rs"></span><br>Taxa de entrega: <span id="rf"></span> <small id="eta"></small><br><b>Total: <span id="rt" style="color:#E30613;font-size:18px"></span></b></div>
+  <button class="btn red" onclick="enviar()">Confirmar e enviar pelo WhatsApp</button>
+  <div id="copyBox" style="display:none"><p>Não foi possível abrir o WhatsApp. Copie o pedido e envie:</p><button class="btn blue" onclick="copy(lastMsg)">Copiar Pedido</button></div>
+</div></div>
+
+<!-- ENTRAR / CADASTRAR -->
+<div class="m" id="mLog" onclick="if(event.target===this)closeM('mLog')"><div class="box">
+  <button class="x" onclick="closeM('mLog')">✕</button>
+  <div id="blkLogin">
+    <h3>Entrar</h3>
+    <input id="l_tel" placeholder="Telefone" maxlength="20" inputmode="tel">
+    <input id="l_pin" type="password" placeholder="Senha de 4 dígitos" maxlength="4" inputmode="numeric">
+    <button class="btn red" onclick="entrar()">Entrar</button>
+    <button class="btn wh" style="color:#003DA5;border:1px solid #003DA5" onclick="tg(true)">Criar conta</button>
+  </div>
+  <div id="blkReg" style="display:none">
+    <h3>Criar conta</h3>
+    <input id="r_nome" placeholder="Nome completo" maxlength="60">
+    <input id="r_tel" placeholder="Telefone (será seu login)" maxlength="20" inputmode="tel">
+    <input id="r_pin" type="password" placeholder="Senha de 4 dígitos" maxlength="4" inputmode="numeric">
+    <div id="r_end"></div>
+    <button class="btn red" onclick="cadastrar()">Criar conta</button>
+    <button class="btn wh" style="color:#003DA5;border:1px solid #003DA5" onclick="tg(false)">Já tenho conta</button>
+  </div>
+</div></div>
+
+<!-- MINHA CONTA -->
+<div class="m" id="mMe" onclick="if(event.target===this)closeM('mMe')"><div class="box">
+  <button class="x" onclick="closeM('mMe')">✕</button>
+  <div id="meBody"></div>
+</div></div>
+
+<script>
+const WA='5511979716604';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const clean=(v,max)=>String(v||'').replace(/[<>]/g,'').trim().slice(0,max);
+const money=v=>'R$ '+Number(v).toFixed(2).replace('.',',');
+const get=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const H=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+const DEF=[
+{id:1,n:'Dipirona 500mg 20 comprimidos',c:'Remédios',p:8.90,f:0,e:'💊'},
+{id:2,n:'Paracetamol 750mg 20 comprimidos',c:'Remédios',p:9.50,f:0,e:'💊'},
+{id:3,n:'Soro Fisiológico 500ml',c:'Remédios',p:9.90,f:0,e:'💧'},
+{id:4,n:'Losartana 50mg 30 comprimidos',c:'Remédios',p:14.90,f:12.90,e:'💊'},
+{id:5,n:'Omeprazol 20mg 28 cápsulas',c:'Remédios',p:12.50,f:0,e:'💊'},
+{id:6,n:'Shampoo Head & Shoulders 400ml',c:'Higiene',p:27.90,f:0,e:'🧴'},
+{id:7,n:'Creme Dental Colgate 90g',c:'Higiene',p:7.90,f:0,e:'🪥'},
+{id:8,n:'Sabonete Dove 90g',c:'Higiene',p:4.90,f:0,e:'🧼'},
+{id:9,n:'Álcool Gel 70% 500ml',c:'Higiene',p:12.90,f:0,e:'🧴'},
+{id:10,n:'Protetor Solar FPS 50 120ml',c:'Beleza',p:45.90,f:39.90,e:'🧴'},
+{id:11,n:'Colágeno Hidrolisado 300g',c:'Beleza',p:89.90,f:74.90,e:'✨'},
+{id:12,n:'Fralda Huggies Tamanho M 36un',c:'Infantil',p:79.90,f:0,e:'👶'},
+{id:13,n:'Leite em Pó Nestonutri 400g',c:'Infantil',p:42.90,f:0,e:'🍼'},
+{id:14,n:'Lenço Umedecido Huggies 48un',c:'Infantil',p:8.90,f:0,e:'🧻'},
+{id:15,n:'Vitamina C 1g 10 comprimidos',c:'Vitaminas',p:24.90,f:19.90,e:'🍊'},
+{id:16,n:'Complexo B 30 comprimidos',c:'Vitaminas',p:18.90,f:0,e:'💊'},
+{id:17,n:'Ômega 3 60 cápsulas',c:'Suplementos',p:34.90,f:0,e:'🐟'},
+{id:18,n:'Creatina Monohidratada 300g',c:'Suplementos',p:69.90,f:54.90,e:'💪'},
+{id:19,n:'Whey Protein 900g Chocolate',c:'Fitness',p:129.90,f:0,e:'🥤'},
+{id:20,n:'Glicosímetro Kit com 10 tiras',c:'Diabetes',p:129.90,f:0,e:'🩸'},
+{id:21,n:'Tiras para Glicemia 50un',c:'Diabetes',p:89.90,f:79.90,e:'🩸'},
+{id:22,n:'Termômetro Digital',c:'Aparelhos',p:39.90,f:0,e:'🌡️'},
+{id:23,n:'Aparelho de Pressão Digital',c:'Aparelhos',p:149.90,f:0,e:'🩺'},
+{id:24,n:'Kit Curativo Band-aid 40un',c:'Higiene',p:12.90,f:0,e:'🩹'}
+];
+const CATS=[['Remédios','💊'],['Higiene','🧴'],['Beleza','💄'],['Infantil','👶'],['Vitaminas','🍊'],['Suplementos','💪'],['Diabetes','🩸'],['Aparelhos','🩺'],['Fitness','🏋️']];
+const PAG={pix:'Pix',credito:'Cartão de Crédito',debito:'Cartão de Débito',dinheiro:'Dinheiro'};
+let P=get('dp_products',null)||DEF;
+let S=get('dp_settings',null)||{banner:'Frete grátis acima de R$ 99',fee:6,eta:'40 a 60 min',pix:'Configure no painel do dono'};
+let C=get('dp_cart',[]);
+let FQ='',FC='',lastMsg='';
+const eff=p=>p.f||p.p;
+const sub=()=>C.reduce((a,i)=>{const p=P.find(x=>x.id==i.id);return a+(p?eff(p)*i.q:0)},0);
+const users=()=>get('dp_users',{});
+const sess=()=>get('dp_sess',null);
+const openM=id=>$(id).style.display='flex';
+const closeM=id=>$(id).style.display='none';
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2200)}
+function copy(t){navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Copiado!')):alert(t)}
+const A=(p,v={})=>[['rua','Rua'],['num','Número'],['comp','Complemento'],['bairro','Bairro'],['cid','Cidade'],['cep','CEP']].map(([k,l])=>`<input id="${p}${k}" placeholder="${l}" value="${esc(v[k]||'')}" maxlength="80" style="margin-top:6px">`).join('');
+const readA=p=>Object.fromEntries(['rua','num','comp','bairro','cid','cep'].map(k=>[k,clean($(p+k).value,80)]));
+const fmtA=a=>`${a.rua}, ${a.num} ${a.comp||''} - ${a.bairro} - ${a.cid} - CEP ${a.cep}`;
+
+function card(p){
+  const img=p.i&&/^(https:\/\/|data:image\/)/.test(p.i);
+  return `<div class="card"><div class="pi">${img?`<img src="${esc(p.i)}" alt="">`:`<span>${p.e||'💊'}</span>`}</div>${p.f?`<em class="off">-${Math.round(100-p.f*100/p.p)}%</em>`:''}<small>${esc(p.c)}</small><b title="${esc(p.d||'')}">${esc(p.n)}</b><div class="stars">★★★★☆</div><div>${p.f?`<s style="color:#888">${money(p.p)}</s> `:''}<span class="pr">${money(eff(p))}</span></div><button class="buy" onclick="add(${p.id})">Adicionar</button></div>`;
+}
+function grid(){
+  const q=FQ.toLowerCase();
+  const l=P.filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!FC||p.c===FC));
+  $('grid').innerHTML=l.map(p=>card(p)).join('')||'<p>Nenhum produto encontrado.</p>';
+  $('fstat').textContent=FC?'Categoria: '+FC+' ('+l.length+' produtos)':'';
+}
+function sq(v){FQ=v;FC='';document.querySelectorAll('.sq').forEach(i=>{if(i.value!==v)i.value=v});grid();}
+function catf(c){FC=c;FQ='';document.querySelectorAll('.sq').forEach(i=>i.value='');grid();$('prod').scrollIntoView({behavior:'smooth'})}
+function renderCats(){$('cats').innerHTML=CATS.map(([n,e])=>`<button class="cat" onclick="catf('${n}')"><span>${e}</span>${n}</button>`).join('')}
+function renderPromo(){$('promo').textContent=S.banner||''}
+function renderNovos(){$('novos').innerHTML=P.slice(-4).map(p=>card(p)).join('')}
+
+function add(id){const l=C.find(x=>x.id==id);l?l.q++:C.push({id,q:1});save();toast('Adicionado ao carrinho')}
+function chg(id,d){const l=C.find(x=>x.id==id);if(l)l.q+=d;C=C.filter(x=>x.q>0);save()}
+function save(){put('dp_cart',C);renderCart()}
+function renderCart(){
+  const n=C.reduce((a,b)=>a+b.q,0);
+  $('cnt').textContent=n;
+  $('cl').innerHTML=C.length?C.map(i=>{const p=P.find(x=>x.id==i.id);return p?`<div class="row"><span style="flex:1">${esc(p.n)}</span><span><button onclick="chg(${i.id},-1)">−</button> ${i.q} <button onclick="chg(${i.id},1)">+</button></span><b style="min-width:80px;text-align:right">${money(eff(p)*i.q)}</b></div>`:''}).join(''):'<p>Seu carrinho está vazio.</p>';
+  $('ctot').textContent=money(sub());
+}
+
+function tg(reg){$('blkLogin').style.display=reg?'none':'block';$('blkReg').style.display=reg?'block':'none'}
+function conta(){ if(sess()) renderMe(); else{ $('r_end').innerHTML=A('r_'); openM('mLog'); } }
+async function entrar(){
+  const tel=$('l_tel').value.replace(/\D/g,''), pin=$('l_pin').value;
+  const u=users()[tel];
+  if(!u||u.h!==await H(pin)) return alert('Telefone ou senha incorretos.');
+  put('dp_sess',tel); closeM('mLog'); $('l_pin').value=''; toast('Olá, '+u.n+'!');
+}
+async function cadastrar(){
+  const n=clean($('r_nome').value,60), tel=$('r_tel').value.replace(/\D/g,''), pin=$('r_pin').value;
+  if(!n||tel.length<10) return alert('Informe nome e telefone válido.');
+  if(!/^\d{4}$/.test(pin)) return alert('A senha deve ter 4 dígitos numéricos.');
+  const us=users(); if(us[tel]) return alert('Já existe conta com este telefone.');
+  const a=readA('r_'); if(!a.rua||!a.num||!a.bairro||!a.cid||!a.cep) return alert('Preencha o endereço completo.');
+  us[tel]={n,h:await H(pin),a}; put('dp_users',us); put('dp_sess',tel);
+  closeM('mLog'); toast('Conta criada! Olá, '+n);
+}
+function renderMe(){
+  const tel=sess(), u=users()[tel]; if(!u){ put('dp_sess',null); return conta(); }
+  $('meBody').innerHTML=`<h3 style="color:#003DA5">Olá, ${esc(u.n)}</h3><p>📍 ${esc(fmtA(u.a))}</p>
+  <button class="btn red" onclick="$('aEdit').style.display='block'">Editar Endereço</button>
+  <button class="btn blue" onclick="meus()">Meus Pedidos</button>
+  <button class="btn wh" style="border:1px solid #003DA5;color:#003DA5" onclick="sair()">Sair</button>
+  <button class="btn" style="background:#eee" onclick="apagar()">Apagar Minha Conta</button>
+  <div id="aEdit" style="display:none">${A('e_',u.a)}<button class="btn red" style="margin-top:8px" onclick="saveAddr()">Salvar endereço</button></div>
+  <div id="mList" style="display:flex;flex-direction:column;gap:8px"></div>`;
+  openM('mMe');
+}
+function saveAddr(){const us=users();const tel=sess();us[tel].a=readA('e_');put('dp_users',us);renderMe();toast('Endereço salvo!')}
+function meus(){
+  const os=get('dp_orders',[]).filter(o=>o.tel===sess());
+  $('mList').innerHTML=os.length?os.map(o=>`<div class="ord"><b>${esc(o.d)}</b> — ${money(o.t)}<pre>${esc(o.m)}</pre></div>`).join(''):'<p>Você ainda não fez pedidos.</p>';
+}
+function sair(){localStorage.removeItem('dp_sess');closeM('mMe');toast('Você saiu da conta')}
+function apagar(){
+  if(!confirm('Apagar sua conta e seus dados deste aparelho?')) return;
+  const us=users(); delete us[sess()]; put('dp_users',us); localStorage.removeItem('dp_sess');
+  closeM('mMe'); toast('Conta apagada');
+}
+
+function upd(){
+  const c=$('ck_ent').value==='casa', pg=$('ck_pag').value;
+  $('endBox').style.display=c?'block':'none';
+  $('pixBox').style.display=pg==='pix'?'block':'none';
+  $('trocoBox').style.display=pg==='dinheiro'?'block':'none';
+  const f=c?Number(S.fee)||0:0;
+  $('rs').textContent=money(sub()); $('rf').textContent=money(f);
+  $('rt').textContent=money(sub()+f); $('eta').textContent=c?'Prazo: '+S.eta:'';
+}
+function openCk(){
+  if(!C.length) return toast('Seu carrinho está vazio');
+  closeM('mCart');
+  const u=sess()?users()[sess()]:null;
+  $('ck_nome').value=u?u.n:''; $('ck_tel').value=u?sess():'';
+  $('endBox').innerHTML=A('ck_',u?u.a:{});
+  $('pixk').textContent=S.pix;
+  $('hint').textContent=u?'':'Crie sua conta e na próxima vez seu endereço já vem pronto!';
+  $('copyBox').style.display='none';
+  upd(); openM('mCk');
+}
+function enviar(){
+  const v=(k,m=120)=>clean($('ck_'+k).value,m);
+  const nome=v('nome',60), tel=$('ck_tel').value.replace(/\D/g,''), ent=$('ck_ent').value, pag=$('ck_pag').value;
+  if(!nome||tel.length<10) return alert('Preencha nome e telefone válido.');
+  if(!C.length) return alert('Carrinho vazio.');
+  let end='Retirar na loja';
+  if(ent==='casa'){
+    const a=readA('ck_');
+    if(!a.rua||!a.num||!a.bairro||!a.cid||!a.cep) return alert('Preencha o endereço completo.');
+    end=fmtA(a);
+  }
+  const troco=pag==='dinheiro'?v('troco',20):'';
+  const fee=ent==='casa'?Number(S.fee)||0:0, tot=sub()+fee;
+  const itens=C.map(i=>{const p=P.find(x=>x.id==i.id);return p?`- ${i.q}x ${p.n} (${money(eff(p)*i.q)})`:''}).filter(Boolean).join('\n');
+  const pagTxt=pag==='dinheiro'?'Dinheiro':PAG[pag];
+  lastMsg=`*NOVO PEDIDO - DROGARIA POPULAR*\n\n*Nome:* ${nome}\n*Telefone:* ${tel}\n*Entrega:* ${ent==='casa'?'Entrega em casa (prazo '+S.eta+')':'Retirar na loja'}\n*Endereço:* ${end}\n*Pagamento:* ${pagTxt}${troco?'\n*Troco para:* '+troco:''}\n*Observações:* ${v('obs',300)||'nenhuma'}\n\n*Produtos:*\n${itens}\n\nSubtotal: ${money(sub())}\nTaxa de entrega: ${money(fee)}\n*TOTAL: ${money(tot)}*`;
+  put('dp_orders',[{d:new Date().toLocaleString('pt-BR'),t:tot,tel:sess(),m:lastMsg},...get('dp_orders',[])].slice(0,50));
+  const w=window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lastMsg)}`,'_blank');
+  if(!w){ $('copyBox').style.display='block'; return; }
+  C=[]; save(); closeM('mCk'); toast('Pedido enviado pelo WhatsApp!');
+}
+
+function cd(){
+  const n=new Date(), e=new Date(n); e.setHours(24,0,0,0);
+  const s=Math.floor((e-n)/1000), pd=x=>String(x).padStart(2,'0');
+  $('cd').textContent=`${pd(Math.floor(s/3600))}:${pd(Math.floor(s%3600/60))}:${pd(s%60)}`;
+}
+window.addEventListener('storage',e=>{
+  if(e.key==='dp_products'){P=get('dp_products',DEF);grid();renderNovos();}
+  if(e.key==='dp_settings'){S=get('dp_settings',S);renderPromo();}
+  if(e.key==='dp_cart'){C=get('dp_cart',[]);renderCart();}
+});
+renderCats(); renderPromo(); grid(); renderNovos(); renderCart();
+$('endBox').innerHTML=A('ck_'); cd(); setInterval(cd,1000);
+</script>
+</body>
+</html>
